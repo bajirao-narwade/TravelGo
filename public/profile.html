@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - TravelGo</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f5ff;
+            color: #1e293b;
+        }
+
+        nav {
+            background: #0756c9;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 35px auto;
+            padding: 16px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px #00000012;
+        }
+
+        .profile-header {
+            text-align: center;
+        }
+
+        .avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #0756c9;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 15px;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .details {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 22px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .menu {
+            display: grid;
+            gap: 12px;
+        }
+
+        .menu a, .menu button {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            padding: 17px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            color: #1e293b;
+            text-decoration: none;
+            text-align: left;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .menu a:hover, .menu button:hover {
+            background: #eff6ff;
+            border-color: #93c5fd;
+        }
+
+        .menu .symbol {
+            font-size: 24px;
+        }
+
+        .menu small {
+            display: block;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .logout {
+            color: #dc2626 !important;
+        }
+
+        .wallet-box {
+            display: none;
+            margin-top: 15px;
+            padding: 16px;
+            background: #eff6ff;
+            border-radius: 10px;
+        }
+
+        .support-box {
+            display: none;
+            margin-top: 15px;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 10px;
+            line-height: 1.7;
+        }
+
+        .support-box a {
+            color: #0756c9;
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 16px;
+            }
+
+            .profile-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">✈ TravelGo</a>
+        <div>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="profile-card">
+            <div class="profile-header">
+                <div class="avatar" id="avatar">U</div>
+                <h1>My Profile</h1>
+                <p>Manage your TravelGo account</p>
+            </div>
+
+            <div class="details">
+                <p><strong>Full Name:</strong> <span id="userName"></span></p>
+                <p><strong>Email:</strong> <span id="userEmail"></span></p>
+            </div>
+
+            <div class="menu">
+                <button type="button" id="walletBtn">
+                    <span class="symbol">👛</span>
+                    <span>
+                        <strong>My Wallet</strong>
+                        <small>View your demo wallet balance</small>
+                    </span>
+                </button>
+
+                <button type="button" id="supportBtn">
+                    <span class="symbol">🎧</span>
+                    <span>
+                        <strong>Customer Support</strong>
+                        <small>Get help with TravelGo</small>
+                    </span>
+                </button>
+
+                <button type="button" id="logoutBtn" class="logout">
+                    <span class="symbol">↪</span>
+                    <span>
+                        <strong>Log Out</strong>
+                        <small>Sign out of your account</small>
+                    </span>
+                </button>
+            </div>
+
+            <div class="wallet-box" id="walletBox">
+                <h3>👛 My Wallet</h3>
+                <p>Demo wallet balance: <strong>₹0.00</strong></p>
+                <p>This is a demonstration balance. No real money is stored here.</p>
+            </div>
+
+            <div class="support-box" id="supportBox">
+                <h3>🎧 Customer Support</h3>
+                <p>How can we help you?</p>
+                <p>For help with bookings, cancellations, or account issues,
+                    contact the TravelGo support team.</p>
+                <p>Email: <a href="mailto:support@travelgo.example">
+                    support@travelgo.example</a></p>
+                <p><small>Demo contact address only; replace it with your actual support email.</small></p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const name = localStorage.getItem("travelGoUser");
+        const email = localStorage.getItem("travelGoEmail");
+
+        if (!name || !email) {
+            window.location.href = "login.html";
+        } else {
+            document.getElementById("userName").textContent = name;
+            document.getElementById("userEmail").textContent = email;
+            document.getElementById("avatar").textContent =
+                name.trim().charAt(0).toUpperCase() || "U";
+        }
+
+        document.getElementById("walletBtn").addEventListener("click", () => {
+            const box = document.getElementById("walletBox");
+            box.style.display = box.style.display === "block" ? "none" : "block";
+        });
+
+        document.getElementById("supportBtn").addEventListener("click", () => {
+            const box = document.getElementById("supportBox");
+            box.style.display = box.style.display === "block" ? "none" : "block";
+        });
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            localStorage.removeItem("travelGoUser");
+            localStorage.removeItem("travelGoEmail");
+            window.location.href = "login.html";
+        });
+    </script>
+</body>
+</html>

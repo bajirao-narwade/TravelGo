@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGo - Dashboard</title>
+
+    <style>
+      
+.offers-section {
+    margin: 30px 0;
+    padding: 24px;
+    background: #f0f7ff;
+    border-radius: 16px;
+}
+
+.offers-section h2 {
+    color: #0756c9;
+    margin-bottom: 8px;
+}
+
+.offers-subtitle {
+    color: #64748b;
+    margin-bottom: 22px;
+}
+
+.offers-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+.offer-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px dashed #60a5fa;
+    box-shadow: 0 4px 12px #0000000a;
+}
+
+.offer-tag {
+    display: inline-block;
+    background: #dbeafe;
+    color: #0756c9;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.offer-card h3 {
+    margin: 16px 0 8px;
+    color: #1e293b;
+}
+
+.offer-card p {
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.coupon-code {
+    margin: 15px 0;
+    padding: 10px;
+    text-align: center;
+    border: 1px dashed #0756c9;
+    border-radius: 7px;
+    color: #0756c9;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.offer-card button {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 7px;
+    background: #0756c9;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.offer-card button:hover {
+    background: #0645a5;
+}
+
+#couponMessage {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f8fa;
+            color: #173b4a;
+        }
+
+        header {
+            background: #073b4c;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo span {
+            color: #00d4b0;
+        }
+
+        header nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+        }
+
+        header nav a:hover {
+            color: #00d4b0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #073b4c, #087e8b);
+            color: white;
+            padding: 35px;
+            border-radius: 16px;
+        }
+
+        .hero h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            margin-bottom: 25px;
+            color: #e0f7f5;
+        }
+
+        .search {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .search input,
+        .search button {
+            padding: 14px;
+            border: 1px solid #d8e5e9;
+            border-radius: 7px;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .search input {
+            color: #173b4a;
+            background: #fafdfe;
+        }
+
+        .search input:focus {
+            outline: 2px solid #00b894;
+            border-color: #00b894;
+        }
+
+        .search button {
+            background: #00b894;
+            color: white;
+            border: 0;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search button:hover {
+            background: #009e80;
+        }
+
+        h2 {
+            margin: 30px 0 18px;
+            font-size: 22px;
+            color: #073b4c;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #e0edf1;
+            box-shadow: 0 4px 16px #073b4c0d;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            color: #009e80;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .destinations {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .destination {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e0edf1;
+            box-shadow: 0 4px 16px #073b4c0a;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .destination:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px #073b4c16;
+        }
+
+        .destination .emoji {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .destination p {
+            color: #617d89;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px #073b4c0d;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th,
+        td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #e3edf0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #075866;
+            color: white;
+        }
+
+        td {
+            color: #234958;
+        }
+
+        .status {
+            color: #087d58;
+            background: #d9f8eb;
+            padding: 6px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #073b4c;
+            color: #e0f7f5;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 750px) {
+            header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            header nav a {
+                margin-left: 10px;
+            }
+
+            .search,
+            .stats,
+            .destinations {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">🚌 Travel<span>Go</span></div>
+
+        <nav>
+            <a href="#search">Book Bus</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#bookings">My Trips</a>
+            
+<a href="profile.html" class="profile-link">My Profile</a>
+
+        </nav>
+    </header>
+
+    <main class="container">
+
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelGo —  Bus Booking</title>
+<style>
+:root{--navy:#073b4c;--teal:#00b894;--mint:#dffaf2;--bg:#f2f8fa;--ink:#173b4a;--muted:#66808a;--line:#dce9ed;--white:#fff}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}header{background:var(--navy);color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.logo{font-size:25px;font-weight:bold;color:white;text-decoration:none}.logo span{color:#00d4b0}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:white;text-decoration:none}nav a:hover{color:#00d4b0}.container{max-width:1100px;margin:auto;padding:28px 18px 48px}.hero{background:linear-gradient(120deg,#073b4c,#087e8b);color:white;padding:30px;border-radius:16px}.hero h1{margin:0 0 8px}.hero p{color:#e0f7f5}.search-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:white;padding:16px;border-radius:12px}.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px;color:var(--ink)}input,select{width:100%;padding:12px;border:1px solid #cddfe4;border-radius:7px;background:white;color:var(--ink);font:inherit}.btn{border:0;border-radius:8px;background:var(--teal);color:white;padding:12px 17px;font-weight:bold;cursor:pointer;font:inherit}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#e7f4f5;color:var(--navy);border:1px solid var(--line)}.btn.dark{background:var(--navy)}.search-grid .btn{align-self:end;min-height:44px}.notice{padding:11px 14px;background:#fff8df;border:1px solid #f2dfa0;border-radius:8px;margin:15px 0;color:#715700;font-size:14px}.steps{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.step{background:#e4eef1;border-radius:30px;padding:9px 14px;font-size:13px;color:#526e78}.step.active{background:var(--navy);color:white}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:18px;box-shadow:0 4px 16px #073b4c0b}.panel h2{margin:0 0 16px;color:var(--navy)}.muted{color:var(--muted)}.bus-list{display:grid;gap:14px}.bus-card{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:15px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:17px}.bus-card h3{margin:0 0 7px}.bus-card p{margin:5px 0;color:var(--muted);font-size:14px}.price{font-size:22px;font-weight:bold;color:var(--navy)}.seat-layout{display:grid;grid-template-columns:repeat(4,minmax(45px,70px));gap:10px;max-width:340px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#f8fcfd}.seat{padding:13px 5px;border:1px solid #a9c6ce;border-radius:7px;background:white;color:var(--navy);cursor:pointer}.seat.selected{background:var(--teal);color:white;border-color:var(--teal)}.seat.taken{background:#e3e8ea;color:#9aa9ae;border-color:#e3e8ea;cursor:not-allowed}.seat-gap{visibility:hidden}.layout-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field.full{grid-column:1/-1}.actions{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}.summary{background:#f3fbf9;border:1px solid #cceee4;padding:16px;border-radius:10px}.summary p{margin:7px 0}.hidden{display:none!important}.success{text-align:center;padding:35px 15px}.success .check{font-size:54px}.footer{text-align:center;color:var(--muted);padding:24px}.tag{display:inline-block;background:var(--mint);color:#087d58;border-radius:20px;padding:5px 9px;font-size:12px;font-weight:bold}.payment-choice{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:14px;margin:10px 0}.payment-choice input{width:auto}.error{color:#b42318;font-size:14px;margin-top:10px;min-height:18px}@media(max-width:760px){.search-grid{grid-template-columns:1fr 1fr}.bus-card{grid-template-columns:1fr 1fr}.bus-card .btn{grid-column:1/-1}.layout-two,.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}@media(max-width:480px){.search-grid{grid-template-columns:1fr}.hero{padding:22px}.panel{padding:16px}.bus-card{grid-template-columns:1fr}.bus-card .btn{grid-column:auto}.seat-layout{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<main class="container">
+<section class="hero" id="search"><h1>Where do you want to go?</h1><p>Find a bus, select your seats, and complete a sample booking.</p><form id="searchForm" class="search-grid"><div class="field"><label for="from">From city</label><input id="from" required placeholder="e.g. Pune"></div><div class="field"><label for="to">To city</label><input id="to" required placeholder="e.g. Mumbai"></div><div class="field"><label for="travelDate">Travel date</label><input type="date" id="travelDate" required></div><button class="btn" type="submit">Search buses →</button></form></section>
+<div class="notice"><strong></strong></div>
+<div class="steps"><span class="step active" data-step="1">1. Search buses</span><span class="step" data-step="2">2. Choose seats</span><span class="step" data-step="3">3. Passenger details</span><span class="step" data-step="4">4. payment</span><span class="step" data-step="5">5. Confirmation</span></div>
+<section class="panel hidden" id="resultsPanel"><h2>Available buses</h2><p class="muted" id="routeCaption"></p><div class="bus-list" id="busResults"></div></section>
+<section class="panel hidden" id="seatPanel"><h2>Choose your seats</h2><p id="selectedBusText" class="muted"></p><div class="layout-two"><div><p>Front of bus ↑ &nbsp; <span class="muted">Grey seats are unavailable</span></p><div class="seat-layout" id="seatLayout" aria-label="Bus seat selection"></div></div><div class="summary"><h3>Booking summary</h3><p id="seatSummary">No seats selected</p><p>Total: <strong id="seatTotal">₹0</strong></p><button class="btn" id="toPassenger" type="button">Continue →</button><p class="error" id="seatError"></p></div></div><div class="actions"><button class="btn secondary" id="backToBuses" type="button">← Change bus</button></div></section>
+<section class="panel hidden" id="passengerPanel"><h2>Passenger and travel details</h2><form id="passengerForm"><div class="form-grid"><div class="field"><label for="passengerName">Full name</label><input id="passengerName" required autocomplete="name" placeholder="passenger"></div><div class="field"><label for="passengerAge">Age</label><input id="passengerAge" type="number" min="1" max="110" required placeholder="Age"></div><div class="field"><label for="passengerGender">Gender</label><select id="passengerGender" required><option value="">Choose</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select></div><div class="field"><label for="passengerPhone">Mobile number </label><input id="passengerPhone" type="tel" required pattern="[0-9 +()-]{7,18}" placeholder="Use a sample number"></div><div class="field"><label for="proofType">ID proof type</label><select id="proofType" required><option value="">Choose proof type</option><option>Aadhaar card </option><option>Passport</option><option>Driving licence</option><option>Voter ID</option><option>Other</option></select></div><div class="field"><label for="proofLastFour">Sample proof reference (optional)</label><input id="proofLastFour" maxlength="8" placeholder="Enter DEMO123 only"></div><div class="field"><label for="boardingPoint">Boarding point</label><select id="boardingPoint" required><option value="">Choose boarding point</option></select></div><div class="field"><label for="dropPoint">Drop-off point</label><select id="dropPoint" required><option value="">Choose drop-off point</option></select></div></div><div class="notice"></div><div class="summary" id="passengerSummary"></div><p class="error" id="passengerError"></p><div class="actions"><button class="btn secondary" type="button" id="backToSeats">← Back to seats</button><button class="btn" type="submit">Continue to payment →</button></div></form></section>
+<section class="panel hidden" id="paymentPanel"><h2> payment</h2><div id="paymentSummary" class="summary"></div><p></p><label class="payment-choice"><input type="radio" name="paymentMethod" value="UPI " checked> UPI </label><label class="payment-choice"><input type="radio" name="paymentMethod" value="Net banking & debit/credit "> Net banking & debit/Credit</label><label class="payment-choice"><input type="radio" name="paymentMethod" value="Pay at boarding demo"> Pay at boarding </label><div class="notice"></div><p class="error" id="paymentError"></p><div class="actions"><button class="btn secondary" type="button" id="backToPassenger">← Back</button><button class="btn" type="button" id="confirmBooking">payment & confirm →</button></div></section>
+<section class="panel hidden" id="confirmationPanel"><div class="success"><div class="check">✅</div><h2>booking confirmed!</h2><p>ticket has been issued.</p><p><strong> booking ID:</strong> <span id="bookingId"></span></p></div><div class="summary" id="finalSummary"></div><div class="actions"><button class="btn" id="newSearch" type="button">Search another bus</button><button class="btn secondary" id="printBooking" type="button">Print this page</button></div></section>
+<section class="panel" id="myTrips"><h2>My Trips</h2><p class="muted"> bookings made in this browser are shown here.</p><div id="tripHistory"><p class="muted">No  bookings yet.</p></div></section>
+</main><footer class="footer">© 2026 TravelGo ·  booking experience</footer>
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const panels = ['resultsPanel','seatPanel','passengerPanel','paymentPanel','confirmationPanel'];
+ const state = {from:'',to:'',date:'',bus:null,seats:[],passenger:null,boarding:'',drop:'',payment:'UPI demo',fare:0};
+ const demoBuses = [
+  {id:'TG101',name:'Deccan Express Travels',type:'AC Sleeper',departure:'21:30',arrival:'05:30',duration:'8h',fare:780,seats:24,boarding:['Pune Station','Swargate Bus Stand','Wakad Bridge'],drop:['Dadar East','Mumbai Central','Borivali']},
+  {id:'TG202',name:'Western Roadlines',type:'Volvo AC Seater',departure:'22:15',arrival:'05:45',duration:'7h 30m',fare:920,seats:18,boarding:['Pune Station','Hinjawadi Phase 1','Wakad Bridge'],drop:['Dadar East','Thane','Borivali']},
+  {id:'TG303',name:'Comfort Night Bus',type:'Non-AC Sleeper',departure:'20:45',arrival:'06:15',duration:'9h 30m',fare:590,seats:30,boarding:['Swargate Bus Stand','Pune Station','Katraj'],drop:['Mumbai Central','Thane','Borivali']}
+ ];
+ const today = new Date(); $('travelDate').min = [today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+ function money(n){return '₹'+Number(n).toLocaleString('en-IN')}
+ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function showPanel(id){panels.forEach(p=>$(p).classList.toggle('hidden',p!==id));document.querySelectorAll('[data-step]').forEach(el=>el.classList.toggle('active',Number(el.dataset.step)===({resultsPanel:1,seatPanel:2,passengerPanel:3,paymentPanel:4,confirmationPanel:5}[id]||1)));if(id==='resultsPanel')$('resultsPanel').scrollIntoView({behavior:'smooth',block:'start'});else $(id).scrollIntoView({behavior:'smooth',block:'start'});}
+ function history(){let items=[];try{items=JSON.parse(localStorage.getItem('travelGoDemoBookings')||'[]')}catch{};if(!items.length){$('tripHistory').innerHTML='<p class="muted">No  bookings yet.</p>';return}$('tripHistory').innerHTML=items.map(b=>`<div class="summary" style="margin:10px 0"><strong>${escapeHtml(b.id)}</strong> · ${escapeHtml(b.from)} → ${escapeHtml(b.to)}<p>${escapeHtml(b.date)} · ${escapeHtml(b.bus)} · Seats ${escapeHtml(b.seats.join(', '))}</p><p>Total: <strong>${money(b.total)}</strong> · <span class="tag">DEMO ONLY</span></p></div>`).join('')}
+ $('searchForm').addEventListener('submit',e=>{e.preventDefault();state.from=$('from').value.trim();state.to=$('to').value.trim();state.date=$('travelDate').value;if(state.from.toLowerCase()===state.to.toLowerCase()){alert('Please choose two different cities.');return}renderBuses();showPanel('resultsPanel')});
+ function renderBuses(){ $('routeCaption').textContent=`${state.from} → ${state.to} · ${state.date} · Sample services (not live inventory)`; $('busResults').innerHTML=demoBuses.map(b=>`<article class="bus-card"><div><h3>${b.name}</h3><span class="tag">BUS</span><p>${b.type}</p></div><div><strong>${b.departure} → ${b.arrival}</strong><p>${b.duration}</p></div><div><div class="price">${money(b.fare)}</div><p>${b.seats} sample seats listed</p></div><button class="btn" type="button" data-bus="${b.id}">Select bus</button></article>`).join('');document.querySelectorAll('[data-bus]').forEach(btn=>btn.addEventListener('click',()=>selectBus(btn.dataset.bus)));}
+ function selectBus(id){state.bus=demoBuses.find(b=>b.id===id);state.seats=[];$('selectedBusText').textContent=`${state.bus.name} · ${state.bus.type} · ${state.from} → ${state.to} · ${state.date}`;renderSeats();showPanel('seatPanel')}
+ function renderSeats(){const taken=new Set(['A2','A4','B3','C1','C4','D2','E3']);let html='';['A','B','C','D','E'].forEach((r,ri)=>{for(let n=1;n<=4;n++){const id=r+n;const unavailable=taken.has(id);html+=`<button type="button" class="seat ${unavailable?'taken':''} ${state.seats.includes(id)?'selected':''}" data-seat="${id}" ${unavailable?'disabled':''} aria-pressed="${state.seats.includes(id)}">${id}</button>`}});$('seatLayout').innerHTML=html;document.querySelectorAll('[data-seat]').forEach(btn=>btn.addEventListener('click',()=>{const id=btn.dataset.seat;if(state.seats.includes(id))state.seats=state.seats.filter(s=>s!==id);else if(state.seats.length<6)state.seats.push(id);else{$('seatError').textContent='You can select up to 6 seats in this demo.';return}$('seatError').textContent='';renderSeats();updateSeatSummary()}));updateSeatSummary()}
+ function updateSeatSummary(){$('seatSummary').textContent=state.seats.length?`Seat(s): ${state.seats.join(', ')}`:'No seats selected';$('seatTotal').textContent=money((state.bus?.fare||0)*state.seats.length)}
+ $('toPassenger').addEventListener('click',()=>{if(!state.seats.length){$('seatError').textContent='Please select at least one seat.';return}$('seatError').textContent='';fillStops();showPanel('passengerPanel');updatePassengerSummary()});$('backToBuses').addEventListener('click',()=>showPanel('resultsPanel'));$('backToSeats').addEventListener('click',()=>showPanel('seatPanel'));
+ function fillStops(){[['boardingPoint',state.bus.boarding],['dropPoint',state.bus.drop]].forEach(([id,items])=>{$(id).innerHTML='<option value="">Choose a point</option>'+items.map(x=>`<option>${escapeHtml(x)}</option>`).join('')})}
+ function updatePassengerSummary(){$('passengerSummary').innerHTML=`<strong>Journey summary</strong><p>${escapeHtml(state.from)} → ${escapeHtml(state.to)} on ${escapeHtml(state.date)}</p><p>${escapeHtml(state.bus.name)} · Seats ${escapeHtml(state.seats.join(', '))}</p><p>Estimated demo total: <strong>${money(state.bus.fare*state.seats.length)}</strong></p>`}
+ $('passengerForm').addEventListener('submit',e=>{e.preventDefault();const proof=$('proofLastFour').value.trim();if(proof && !/^[A-Za-z0-9-]{1,8}$/.test(proof)){$('passengerError').textContent='Use a short sample reference (letters/numbers only), not a real ID number.';return}if(!$('boardingPoint').value||!$('dropPoint').value){$('passengerError').textContent='Choose both boarding and drop-off points.';return}if($('boardingPoint').value===$('dropPoint').value){$('passengerError').textContent='Boarding and drop-off points must be different.';return}state.passenger={name:$('passengerName').value.trim(),age:$('passengerAge').value,gender:$('passengerGender').value,phone:$('passengerPhone').value.trim(),proofType:$('proofType').value,proofReference:proof||'Not provided'};state.boarding=$('boardingPoint').value;state.drop=$('dropPoint').value;state.fare=state.bus.fare*state.seats.length;$('passengerError').textContent='';$('paymentSummary').innerHTML=`<p><strong>Route:</strong> ${escapeHtml(state.from)} → ${escapeHtml(state.to)}</p><p><strong>Date:</strong> ${escapeHtml(state.date)}</p><p><strong>Passenger:</strong> ${escapeHtml(state.passenger.name)} (${escapeHtml(state.passenger.age)})</p><p><strong>Seats:</strong> ${escapeHtml(state.seats.join(', '))}</p><p><strong>Boarding:</strong> ${escapeHtml(state.boarding)}</p><p><strong>Drop-off:</strong> ${escapeHtml(state.drop)}</p><p><strong>Demo total:</strong> ${money(state.fare)}</p>`;showPanel('paymentPanel')});
+ $('backToPassenger').addEventListener('click',()=>showPanel('passengerPanel'));
+ $('confirmBooking').addEventListener('click',()=>{state.payment=document.querySelector('input[name="paymentMethod"]:checked')?.value||'UPI demo';const id='TG-DEMO-'+Math.random().toString(36).slice(2,8).toUpperCase();const booking={id,from:state.from,to:state.to,date:state.date,bus:state.bus.name,seats:state.seats,passenger:state.passenger.name,boarding:state.boarding,drop:state.drop,payment:state.payment,total:state.fare};let items=[];try{items=JSON.parse(localStorage.getItem('travelGoDemoBookings')||'[]')}catch{}items.unshift(booking);try{localStorage.setItem('travelGoDemoBookings',JSON.stringify(items))}catch{};$('bookingId').textContent=id;$('finalSummary').innerHTML=`<p><strong>Route:</strong> ${escapeHtml(state.from)} → ${escapeHtml(state.to)}</p><p><strong>Date:</strong> ${escapeHtml(state.date)}</p><p><strong>Bus:</strong> ${escapeHtml(state.bus.name)} (${escapeHtml(state.bus.type)})</p><p><strong>Passenger:</strong> ${escapeHtml(state.passenger.name)}</p><p><strong>Seats:</strong> ${escapeHtml(state.seats.join(', '))}</p><p><strong>Boarding:</strong> ${escapeHtml(state.boarding)}</p><p><strong>Drop-off:</strong> ${escapeHtml(state.drop)}</p><p><strong>Payment method:</strong> ${escapeHtml(state.payment)} — simulated</p><p><strong>Total:</strong> ${money(state.fare)}</p><p><span class="tag">NOT A REAL TICKET</span></p>`;history();showPanel('confirmationPanel')});
+ $('newSearch').addEventListener('click',()=>{state.bus=null;state.seats=[];$('searchForm').reset();showPanel('resultsPanel');$('resultsPanel').classList.add('hidden');$('search').scrollIntoView({behavior:'smooth'})});$('printBooking').addEventListener('click',()=>window.print());$('logoutLink').addEventListener('click',e=>{e.preventDefault();try{localStorage.removeItem('travelGoUser');localStorage.removeItem('travelGoEmail')}catch{}window.location.href='login.html'});history();
+})();
+</script></body></html>
+
+<!-- Coupons and Offers -->
+<section class="offers-section">
+    <h2>🎁 Coupons & Special Offers</h2>
+    <p class="offers-subtitle">Save more on your next journey with TravelGo!</p>
+
+    <div class="offers-container">
+        <div class="offer-card">
+            <span class="offer-tag">SAVE 10%</span>
+            <h3>Travel More, Save More</h3>
+            <p>Get 10% off your eligible bus booking.</p>
+            <div class="coupon-code">TRAVEL10</div>
+            <button type="button" onclick="selectCoupon('TRAVEL10')">
+                Apply Coupon
+            </button>
+        </div>
+
+        <div class="offer-card">
+            <span class="offer-tag">₹100 OFF</span>
+            <h3>Bus Booking Offer</h3>
+            <p>Save ₹100 on eligible bookings.</p>
+            <div class="coupon-code">BUS100</div>
+            <button type="button" onclick="selectCoupon('BUS100')">
+                Apply Coupon
+            </button>
+        </div>
+
+        <div class="offer-card">
+            <span class="offer-tag">FIRST TRIP</span>
+            <h3>Welcome to TravelGo</h3>
+            <p>Enjoy a special offer on your first trip.</p>
+            <div class="coupon-code">FIRSTTRIP</div>
+            <button type="button" onclick="selectCoupon('FIRSTTRIP')">
+                Apply Coupon
+            </button>
+        </div>
+    </div>
+
+    <p id="couponMessage" role="status"></p>
+</section>
+
+        <!-- Dashboard Statistics -->
+        <h2>Dashboard Overview</h2>
+
+        <section class="stats">
+            <div class="card">
+                <h3>🎟️ Total Bookings</h3>
+                <div class="stat-number">12</div>
+                <p>All your trips</p>
+            </div>
+
+            <div class="card">
+                <h3>🚌 Upcoming Trips</h3>
+                <div class="stat-number">3</div>
+                <p>Journeys planned</p>
+            </div>
+
+            <div class="card">
+                <h3>💰 Money Saved</h3>
+                <div class="stat-number">₹850</div>
+                <p>With TravelGo offers</p>
+            </div>
+        </section>
+
+        <!-- Popular Destinations -->
+        <h2 id="destinations">Popular Destinations</h2>
+
+        <section class="destinations">
+            <div class="destination">
+                <div class="emoji">🌆</div>
+                <h3>Mumbai</h3>
+                <p>Explore the city of dreams</p>
+            </div>
+
+            <div class="destination">
+                <div class="emoji">🏛️</div>
+                <h3>Pune</h3>
+                <p>Your next weekend getaway</p>
+            </div>
+
+            <div class="destination">
+                <div class="emoji">🌊</div>
+                <h3>Goa</h3>
+                <p>Beaches and beautiful sunsets</p>
+            </div>
+
+            <div class="destination">
+                <div class="emoji">🏙️</div>
+                <h3>Bengaluru</h3>
+                <p>Discover the garden city</p>
+            </div>
+        </section>
+
+        <!-- Upcoming Trips -->
+        <h2 id="bookings">My Upcoming Trips</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Route</th>
+                        <th>Travel Date</th>
+                        <th>Bus Type</th>
+                        <th>Fare</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Pune → Mumbai</td>
+                        <td>20 Oct 2026</td>
+                        <td>AC Sleeper</td>
+                        <td>₹750</td>
+                        <td><span class="status">Confirmed</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Mumbai → Goa</td>
+                        <td>25 Oct 2026</td>
+                        <td>Volvo AC</td>
+                        <td>₹1,200</td>
+                        <td><span class="status">Confirmed</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Pune → Bengaluru</td>
+                        <td>30 Oct 2026</td>
+                        <td>AC Sleeper</td>
+                        <td>₹1,500</td>
+                        <td><span class="status">Confirmed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 TravelGo · Your journey, our priority.
+    </footer>
+
+    <script>
+      
+function selectCoupon(code) {
+    const message = document.getElementById("couponMessage");
+
+    // Demo behavior: select and display the coupon.
+    localStorage.setItem("travelGoSelectedCoupon", code);
+
+    message.textContent = "Coupon " + code +
+        " selected! Apply it during booking checkout.";
+    message.style.color = "#087443";
+}
+
+        const dateInput = document.getElementById("date");
+
+        // Prevent selecting a date in the past.
+        const today = new Date();
+        const localToday = [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, "0"),
+            String(today.getDate()).padStart(2, "0")
+        ].join("-");
+
+        dateInput.min = localToday;
+
+        // Handle bus search.
+        document.getElementById("searchForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const from = document.getElementById("from").value.trim();
+            const to = document.getElementById("to").value.trim();
+            const date = dateInput.value;
+
+            if (from.toLowerCase() === to.toLowerCase()) {
+                alert("Please select two different cities.");
+                return;
+            }
+
+            alert(
+                "Bus search submitted!\n" +
+                "From: " + from + "\n" +
+                "To: " + to + "\n" +
+                "Date: " + date +
+                "\n\nConnect a bus booking API to display live buses."
+            );
+        });
+    </script>
+
+</body>
+</html>
+<script src="auth.js"></script>
+
+
+document.getElementById("searchForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const from = document.getElementById("from").value.trim();
+    const to = document.getElementById("to").value.trim();
+    const date = document.getElementById("date").value;
+
+    if (from.toLowerCase() === to.toLowerCase()) {
+        alert("Please select two different cities.");
+        return;
+    }
+
+    const params = new URLSearchParams({ from, to, date });
+
+    window.location.href =
+        "dashboard-booking.html?" + params.toString();
+});
+

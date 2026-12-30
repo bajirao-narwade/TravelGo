@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TravelGo | Bus & Train Booking</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="dashboard.html" aria-label="TravelGo home"><span class="logo-icon">✈</span><span>Travel<span class="logo-accent">Go</span></span></a>
+  <nav class="main-nav"><a class="selected" href="dashboard.html">Book tickets</a><a href="destinations.html">Destinations</a><a href="packages.html">Tour packages</a></nav>
+  <div class="header-actions"><span class="welcome" id="welcomeText">Welcome, traveller</span><button id="logoutBtn" class="outline-btn" type="button">Log out</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><span class="pill"><span class="live-dot"></span> YOUR JOURNEY, YOUR WAY</span><h1>Every journey<br>starts <em>somewhere.</em></h1><p>Find your next ride and explore more of India with TravelGo.</p><div class="hero-points"><span>✓ Easy trip planning</span><span>✓ Popular Indian routes</span><span>✓ One place to plan</span></div></div>
+    <div class="booking-panel">
+      <div class="booking-tabs" role="tablist" aria-label="Travel mode"><button class="mode-tab active" data-mode="bus" role="tab" aria-selected="true" type="button"><span>▰</span> Bus</button><button class="mode-tab" data-mode="train" role="tab" aria-selected="false" type="button"><span>🚆</span> Train</button><button class="mode-tab" data-mode="trip" role="tab" aria-selected="false" type="button"><span>✦</span> Plan a trip</button></div>
+      <div class="panel-heading"><div><span class="section-kicker">TRAVEL PLANNER</span><h2 id="formTitle">Book bus tickets</h2></div><div class="heading-icon">⌁</div></div>
+      <form id="bookingForm">
+        <div class="route-fields">
+          <label class="input-wrap"><span class="field-icon">⌖</span><span class="field-content"><small>FROM</small><input id="fromCity" list="indianCities" placeholder="Leaving from" autocomplete="off" required></span></label>
+          <button class="swap-btn" type="button" id="swapBtn" title="Swap origin and destination" aria-label="Swap origin and destination">⇄</button>
+          <label class="input-wrap"><span class="field-icon">⚑</span><span class="field-content"><small>TO</small><input id="toCity" list="indianCities" placeholder="Going to" autocomplete="off" required></span></label>
+        </div>
+        <datalist id="indianCities">
+          <option value="Mumbai"><option value="Pune"><option value="Nagpur"><option value="Nashik"><option value="Chhatrapati Sambhajinagar"><option value="Kolhapur"><option value="New Delhi"><option value="Jaipur"><option value="Udaipur"><option value="Jodhpur"><option value="Agra"><option value="Varanasi"><option value="Lucknow"><option value="Ayodhya"><option value="Prayagraj"><option value="Bengaluru"><option value="Mysuru"><option value="Chennai"><option value="Hyderabad"><option value="Kochi"><option value="Thiruvananthapuram"><option value="Kozhikode"><option value="Kolkata"><option value="Darjeeling"><option value="Bhubaneswar"><option value="Puri"><option value="Ahmedabad"><option value="Surat"><option value="Vadodara"><option value="Rajkot"><option value="Goa"><option value="Panaji"><option value="Amritsar"><option value="Chandigarh"><option value="Shimla"><option value="Manali"><option value="Dehradun"><option value="Rishikesh"><option value="Srinagar"><option value="Leh"><option value="Guwahati"><option value="Shillong"><option value="Indore"><option value="Bhopal"><option value="Jabalpur"><option value="Patna"><option value="Ranchi"><option value="Raipur"><option value="Visakhapatnam"><option value="Vijayawada"><option value="Tirupati"><option value="Madurai"><option value="Coimbatore"><option value="Tiruchirappalli"><option value="Noida"><option value="Gurugram"><option value="Haridwar"><option value="Mount Abu"><option value="Vadodara"><option value="Vellore">
+        </datalist>
+        <div class="travel-details"><label class="detail-field"><span>DEPARTURE DATE</span><input type="date" id="departDate" required></label><label class="detail-field return-field"><span>RETURN DATE <i>(optional)</i></span><input type="date" id="returnDate"></label><label class="detail-field triptype-field" hidden><span>TRIP TYPE</span><select id="tripType"><option value="">Choose trip type</option><option>Adventure</option><option>Beach holiday</option><option>Family vacation</option><option>Honeymoon</option><option>Historical & cultural</option><option>Nature & wildlife</option><option>Pilgrimage</option><option>Road trip</option><option>Solo travel</option><option>Weekend getaway</option></select></label><label class="detail-field"><span>TRAVELLERS</span><select id="travellers"><option value="1">1 traveller</option><option value="2" selected>2 travellers</option><option value="3">3 travellers</option><option value="4">4 travellers</option><option value="5">5 travellers</option><option value="6">6+ travellers</option></select></label></div>
+        <button class="search-btn" id="searchBtn" type="submit"><span id="searchLabel">SEARCH BUSES</span><span class="arrow">→</span></button>
+        <p class="form-footnote">Choose your route and date to get your journey started.</p>
+      </form>
+    </div>
+  </section>
+  <section class="trust-row"><div class="trust-item"><span class="trust-icon">⌕</span><div><strong>Plan in one place</strong><small>Routes, dates and trip details</small></div></div><div class="trust-item"><span class="trust-icon">◎</span><div><strong>Made for India</strong><small>Popular cities across the country</small></div></div><div class="trust-item"><span class="trust-icon">♡</span><div><strong>Your trip, your style</strong><small>Choose a journey that fits you</small></div></div></section>
+  <section class="results" id="results" hidden aria-live="polite"></section>
+  <section class="inspiration"><div class="section-top"><div><span class="section-kicker">A LITTLE INSPIRATION</span><h2>Popular destinations</h2><p>Pick a place and start imagining your next escape.</p></div><a href="destinations.html" class="text-link">Explore destinations <span>→</span></a></div>
+    <div class="destination-grid"><button class="destination-card goa" data-city="Goa" type="button"><span class="destination-label">BEACH ESCAPE</span><span class="destination-name">Goa</span><span class="destination-desc">Coastlines, cafés and sunsets</span><span class="card-arrow">↗</span></button><button class="destination-card jaipur" data-city="Jaipur" type="button"><span class="destination-label">ROYAL HERITAGE</span><span class="destination-name">Jaipur</span><span class="destination-desc">Forts, palaces and old-city charm</span><span class="card-arrow">↗</span></button><button class="destination-card manali" data-city="Manali" type="button"><span class="destination-label">MOUNTAIN AIR</span><span class="destination-name">Manali</span><span class="destination-desc">Scenic valleys and adventure</span><span class="card-arrow">↗</span></button><button class="destination-card kerala" data-city="Kochi" type="button"><span class="destination-label">SLOW TRAVEL</span><span class="destination-name">Kerala</span><span class="destination-desc">Backwaters and lush green views</span><span class="card-arrow">↗</span></button></div>
+  </section>
+  <footer><a class="logo footer-logo" href="dashboard.html"><span class="logo-icon">✈</span><span>Travel<span class="logo-accent">Go</span></span></a><span>Make room for the journey.</span><span class="footer-note">Demo trip planner · Ticket search is not connected to live operators yet.</span></footer>
+</main>
+<script src="dashboard.js"></script>
+</body></html>

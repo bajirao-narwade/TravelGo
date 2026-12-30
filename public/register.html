@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087f8c">
+  <title>Create Account | TravelGo</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <main class="travel-screen">
+    <div class="glass-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="TravelGo home"><span class="brand-mark">➤</span>Travel<span>Go</span></a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="index.html#about">About</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="nav-pill" href="login.html">Login</a>
+          <a class="nav-pill" href="index.html#contact">Contact us</a>
+        </div>
+      </header>
+
+      <section class="hero-layout register-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>⌖</span> YOUR NEXT ADVENTURE</p>
+          <h1>Find Your<br>Freedom</h1>
+          <p class="tagline">The world is waiting for you</p>
+          <span class="accent-line"></span>
+        </div>
+
+        <section class="auth-card register-card" aria-labelledby="form-title">
+          <div class="auth-tabs">
+            <a class="tab" href="login.html">Log in</a>
+            <a class="tab active" href="register.html" id="form-title">Sign up</a>
+          </div>
+
+          <form id="registerForm">
+            <label class="input-shell">
+              <span class="field-icon" aria-hidden="true">♙</span>
+              <input id="fullName" type="text" placeholder="Enter full name" autocomplete="name" minlength="2" required>
+            </label>
+            <label class="input-shell">
+              <span class="field-icon" aria-hidden="true">✉</span>
+              <input id="registerEmail" type="email" placeholder="Enter email address" autocomplete="email" required>
+            </label>
+            <label class="input-shell">
+              <span class="field-icon" aria-hidden="true">♙</span>
+              <input id="registerPassword" type="password" placeholder="Create password (6+ characters)" autocomplete="new-password" minlength="6" required>
+              <button class="show-password" type="button" data-toggle="registerPassword" aria-label="Show password">◉</button>
+            </label>
+            <label class="input-shell">
+              <span class="field-icon" aria-hidden="true">♙</span>
+              <input id="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password" minlength="6" required>
+            </label>
+            <label class="remember terms"><input type="checkbox" id="agreeTerms" required> I agree to the terms and conditions.</label>
+            <button class="submit-button" type="submit">Create account <span>→</span></button>
+            <p class="status-message" id="statusMessage" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="account-prompt"><span>Already a member?</span> <a href="login.html">Login here</a></div>
+        </section>
+      </section>
+    </div>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>
+
+<p>Already have an account?
+    <a href="login.html">Login here</a>
+</p>
